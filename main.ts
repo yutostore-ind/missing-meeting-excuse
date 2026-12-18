@@ -11,6 +11,13 @@ if (ENTRY.length === 0 || ENTRY.length > MAX_ENTRY_CHARS) {
 if (ENTRY.includes("\n") || ENTRY.trim() !== ENTRY) {
   throw new Error("entry must be one line with no surrounding whitespace");
 }
+const wordCount = ENTRY.split(/\s+/).filter(Boolean).length;
+if (wordCount > MAX_ENTRY_WORDS) {
+  throw new Error(`entry must be at most ${MAX_ENTRY_WORDS} words, got ${wordCount}`);
+}
+if (!ENTRY.endsWith(".") || ENTRY.slice(0, -1).includes(".")) {
+  throw new Error("entry must be a single sentence ending in a period");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY, "utf8");
